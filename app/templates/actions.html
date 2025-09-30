@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="actions-container">
+  <div class="chat-header">
+    <div class="avatar lg">{{ business.name[0] }}</div>
+    <div class="chat-title lg">{{ business.name }}</div>
+    <div class="tabs">
+      <a href="/business/{{ business.id }}" class="tab">Chat</a>
+      <a href="/actions/{{ business.id }}" class="tab active">Actions</a>
+    </div>
+  </div>
+  <div class="actions-list">
+    {% for a in actions %}
+    <form action="/actions/{{ business.id }}/run/{{ a.key }}" method="post" class="action-row">
+      <div class="action-label">{{ a.label }}</div>
+      <button class="pill" type="submit">Run</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
