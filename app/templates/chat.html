@@ -22,7 +22,6 @@
           <div class="bubble-title">System</div>
           <div class="bubble-text">{{ m.text }}</div>
           <div class="bubble-actions">
-            <!-- For demo only -->
             <button class="chip">Open</button>
             <button class="chip">Fix</button>
             <button class="chip">Categorize</button>
@@ -32,18 +31,16 @@
       {% endif %}
     {% endfor %}
   </div>
-
   <form class="composer" action="/business/{{ business.id }}/send" method="post" enctype="multipart/form-data">
     <label class="attach">
-      <input type="file" name="file" accept="image/*,application/pdf" />
+      <input type="file" name="file" accept="image/*,application/pdf"/>
       <span>＋</span>
     </label>
-    <input class="input" type="text" name="text" placeholder="Message, or try /report sales Sep 2025" />
+    <input class="input" type="text" name="text" placeholder="Message, or try /report sales Sep 2025"/>
     <button class="send" type="submit">Send</button>
   </form>
 </div>
 <script>
-  // auto-scroll
   const thread = document.getElementById('chat-thread');
   if (thread) thread.scrollTop = thread.scrollHeight;
 </script>

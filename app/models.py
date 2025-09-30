@@ -29,7 +29,7 @@ class Document(Base):
     __tablename__ = "document"
     id = Column(Integer, primary_key=True, index=True)
     business_id = Column(Integer, ForeignKey("business.id"), nullable=False)
-    type = Column(String, nullable=False)  # 'receipt' | 'invoice' | 'bol' | 'po' | 'other'
+    type = Column(String, nullable=False)  # 'receipt'|'invoice'|'bol'|'po'|'estimate'|'other'
     storage_path = Column(String, nullable=False)
     mime = Column(String, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -58,8 +58,8 @@ class Action(Base):
     __tablename__ = "action"
     id = Column(Integer, primary_key=True, index=True)
     business_id = Column(Integer, ForeignKey("business.id"), nullable=False)
-    key = Column(String, nullable=False)    # e.g., 'report_sales'
-    label = Column(String, nullable=False)  # e.g., 'Generate Sales Report'
+    key = Column(String, nullable=False)
+    label = Column(String, nullable=False)
     config_json = Column(JSON, nullable=True)
 
     business = relationship("Business", back_populates="actions")
@@ -69,7 +69,7 @@ class Task(Base):
     id = Column(Integer, primary_key=True, index=True)
     business_id = Column(Integer, ForeignKey("business.id"), nullable=False)
     action_key = Column(String, nullable=False)
-    status = Column(String, default="open")  # open|done|error
+    status = Column(String, default="open")
     params_json = Column(JSON, nullable=True)
     result_path = Column(String, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)

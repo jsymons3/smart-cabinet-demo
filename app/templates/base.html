@@ -1,22 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{{ title if title else 'Smart Cabinet Demo' }}</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>{{ title if title else 'Smart Cabinet Demo v2' }}</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
 </head>
 <body>
   <div class="app-shell">
     <header class="app-header">
       <div class="brand">Smart Cabinet</div>
-      <nav>
-        <a href="/">Businesses</a>
-      </nav>
+      <nav><a href="/">Businesses</a></nav>
     </header>
-    <main class="app-main">
-      {% block content %}{% endblock %}
-    </main>
+    <main class="app-main">{% block content %}{% endblock %}</main>
   </div>
   <script src="/static/app.js"></script>
 </body>

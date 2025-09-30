@@ -1,1 +1,1 @@
-// Small interactions placeholder (future: dynamic open/fix/categorize handlers)
+// placeholder for future interactivity
